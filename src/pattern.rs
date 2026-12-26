@@ -137,11 +137,9 @@ impl Pattern {
         match &self.prog[pc] {
             Inst::Match => pos == s.len(),
             Inst::Lit(l) => {
-                if s.len() - pos >= l.len() && s[pos..pos + l.len()] == l[..] {
-                    self.run(pc + 1, s, pos + l.len(), caps, memo)
-                } else {
-                    false
-                }
+                s.len() - pos >= l.len()
+                    && s[pos..pos + l.len()] == l[..]
+                    && self.run(pc + 1, s, pos + l.len(), caps, memo)
             }
             // Greedy, so the longest run is tried first.
             Inst::Star => {
